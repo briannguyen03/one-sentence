@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A synth with no keys. Brian Nguyen</title>
+<meta name="description" content="Play it by moving your hand in front of a webcam.">
+<meta property="og:title" content="A synth with no keys">
+<meta property="og:description" content="Play it by moving your hand in front of a webcam.">
+<link rel="icon" href="/one-sentence/dot.svg">
+<link rel="preload" href="/one-sentence/roboto-flex.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/one-sentence/theme.js"></script>
+<link rel="stylesheet" href="/one-sentence/style.css">
+</head>
+<body data-markdown="/one-sentence/projects/synth.md" data-title="A synth with no keys. Brian Nguyen" data-files="true">
+<div id="page" class="story">
+  <main>
+    <article>
+      <h1>A synth with no keys<span class="stop">.</span></h1>
+      <p class="lede">Play it by moving your hand in front of a webcam.</p>
+      <dl class="facts"><dt>Made with</dt><dd>JavaScript, ml5.js, Tone.js, p5.js</dd><dt>When</dt><dd>December 2025</dd><dt>Code</dt><dd><a href="https://github.com/briannguyen03/Synth-Visn">Synth-Visn</a><span id="touched" data-repo="Synth-Visn" data-pushed=""></span></dd><dt>Status</dt><dd>Draft</dd></dl>
+<p>Hold up your left hand and open your thumb and finger, and it plays. Move sideways to change the pitch, and up or down to change the volume. Pinch to stop.</p>
+<p>It runs in a browser tab. There's nothing to install and nothing to hold.</p>
+<h2>How it works</h2>
+<p>A hand-tracking model finds 21 points on your hand in each frame of video. I only need two of them, the tips of the thumb and index finger.</p>
+<ul><li><strong>The gap between them</strong> is the switch. More than 30 pixels apart is on.</li><li><strong>The point halfway between them</strong> is the instrument. Left to right covers 100 to 1000 Hz, and bottom to top is silent to full volume.</li></ul>
+<pre tabindex="0"><code>const freq = x * 900 + 100;
+synth.frequency.setTargetAtTime(freq, Tone.now(), 0.05);
+gainNode.gain.rampTo(y, 0.05);</code></pre>
+<p>The <code>0.05</code> matters. Video arrives in steps, and setting the pitch directly would make it jump on every frame. Gliding to each new value over a twentieth of a second is what makes it sound like one moving note.</p>
+<p>You can also pick a sine, square, triangle or sawtooth wave, and an oscilloscope draws the sound as you make it.</p>
+<h2>What's rough</h2>
+<ul><li>It plays one note at a time.</li><li>Pitch is spread evenly in hertz, but we hear it in ratios. So the low notes are squeezed into one side, and the top half of the range is less than an octave.</li><li>The 30-pixel pinch depends on how close you sit. Measuring it against the size of the hand would fix that.</li></ul>
+<h2>Next</h2>
+<p>Chords, arpeggios that follow how fast you move, and presets.</p>
+      <p class="next"><span>Read next</span><a href="/one-sentence/projects/scraper">A co-op job scraper</a></p>
+      <nav class="contact" aria-label="Contact"><a href="mailto:nguyen.brian1403@gmail.com">Email</a><a href="/one-sentence/resume.pdf">Résumé</a><a href="https://github.com/briannguyen03">GitHub</a></nav>
+    </article>
+  </main>
+  <footer>
+    <input id="line" type="range" min="0" max="1000" step="1" value="0" aria-label="How far you've read">
+    <div class="row">
+      <div class="who">
+        <a class="name" href="/one-sentence/">Brian Nguyen</a>
+        <nav aria-label="Main"><a href="/one-sentence/synth" data-fold="software" aria-current="true">Work</a><a href="/one-sentence/student" data-fold="student">About</a></nav>
+      </div>
+      <nav aria-label="Contact"><a href="mailto:nguyen.brian1403@gmail.com">Email</a><a href="/one-sentence/resume.pdf">Résumé</a><a href="https://github.com/briannguyen03">GitHub</a></nav>
+      <div id="count"></div>
+    </div>
+  </footer>
+  <div id="lens" aria-hidden="true"><pre id="source"></pre></div>
+</div>
+<script type="module" src="/one-sentence/story.js"></script>
+</body>
+</html>

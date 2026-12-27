@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared notes. Brian Nguyen</title>
+<meta name="description" content="Pick any project back up in under a minute, whether you're a person or an AI agent.">
+<meta property="og:title" content="Shared notes">
+<meta property="og:description" content="Pick any project back up in under a minute, whether you're a person or an AI agent.">
+<link rel="icon" href="/one-sentence/dot.svg">
+<link rel="preload" href="/one-sentence/roboto-flex.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/one-sentence/theme.js"></script>
+<link rel="stylesheet" href="/one-sentence/style.css">
+</head>
+<body data-markdown="/one-sentence/projects/mission-control.md" data-title="Shared notes. Brian Nguyen" data-files="true">
+<div id="page" class="story">
+  <main>
+    <article>
+      <h1>Shared notes<span class="stop">.</span></h1>
+      <p class="lede">Pick any project back up in under a minute, whether you're a person or an AI agent.</p>
+      <dl class="facts"><dt>Made with</dt><dd>TypeScript, Markdown, Model Context Protocol</dd><dt>When</dt><dd>December 2026</dd><dt>Status</dt><dd>Draft</dd></dl>
+<p>Come back to a project after a week and it's easy to have no idea where you were. AI agents have it worse: every session starts from nothing.</p>
+<p>Mission Control, as I call it for now, gives people and agents the same fix. Each project keeps a small folder of notes, and whoever stops working writes them before they go.</p>
+<h2>Parking</h2>
+<p>Stopping is called parking. You leave one next action, what you had in your head, what's still open, and what will bite the next person. The file has a limit of 40 lines and is rewritten each time, so it never turns into a diary.</p>
+<p>Coming back, you or an agent read that one file and start.</p>
+<pre tabindex="0"><code>.context/
+  STATE.md       where things stand, and the next step
+  PROJECT.md     how it works
+  DECISIONS.md   why it's built this way, and what was rejected
+  tasks/         one file each
+  log/           one file per session</code></pre>
+<h2>Why plain files</h2>
+<ul><li>Any agent can read Markdown, with nothing to integrate.</li><li>The notes are versioned with the code they describe.</li><li>If I abandon the tool, the notes still work.</li></ul>
+<p>A database would have been invisible to the agents.</p>
+<p>Decisions record what was <strong>rejected</strong> as well as what was chosen, so nobody has to argue the same point twice.</p>
+<h2>Where it is</h2>
+<p>There's a written format, a checker for it, and a server that lets agents read the notes and take on tasks. I use it on itself and on the two projects it was made for: <a href="/one-sentence/projects/glass">the glasses</a> and <a href="/one-sentence/projects/face">the face</a>. You can ask the face where I left off, and it reads me the notes.</p>
+<p>It's early. The format is in daily use, the server is still being tested, and there's no app yet.</p>
+<p>I built this with Claude Code, using the notes it describes. The decisions are mine, and most commits are co-authored.</p>
+<h2>Next</h2>
+<p>A small menu bar app, so parking takes one keystroke.</p>
+      <p class="next"><span>Read next</span><a href="/one-sentence/projects/glass">A voice for Google Glass</a></p>
+      <nav class="contact" aria-label="Contact"><a href="mailto:nguyen.brian1403@gmail.com">Email</a><a href="/one-sentence/resume.pdf">Résumé</a><a href="https://github.com/briannguyen03">GitHub</a></nav>
+    </article>
+  </main>
+  <footer>
+    <input id="line" type="range" min="0" max="1000" step="1" value="0" aria-label="How far you've read">
+    <div class="row">
+      <div class="who">
+        <a class="name" href="/one-sentence/">Brian Nguyen</a>
+        <nav aria-label="Main"><a href="/one-sentence/quiet" data-fold="software" aria-current="true">Work</a><a href="/one-sentence/student" data-fold="student">About</a></nav>
+      </div>
+      <nav aria-label="Contact"><a href="mailto:nguyen.brian1403@gmail.com">Email</a><a href="/one-sentence/resume.pdf">Résumé</a><a href="https://github.com/briannguyen03">GitHub</a></nav>
+      <div id="count"></div>
+    </div>
+  </footer>
+  <div id="lens" aria-hidden="true"><pre id="source"></pre></div>
+</div>
+<script type="module" src="/one-sentence/story.js"></script>
+</body>
+</html>

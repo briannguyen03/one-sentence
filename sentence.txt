@@ -1,0 +1,7 @@
+I, Brian Nguyen, a student of software engineering at the University of
+Victoria, graduating in 2028, with 2 co-ops done, make, break, test and
+remake stuff: a new life for Google Glass (ask it out loud and it
+answers), a face for Bishop - My Hermes agent. (a fluid interface that
+listens and speaks), a blackjack player (it taught itself in plain C), a
+synth with no keys (it watches your hand), and a few quieter things (a
+co-op job scraper, and shared notes for me and my AI agents).

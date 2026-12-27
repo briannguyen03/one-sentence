@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A face for an AI. Brian Nguyen</title>
+<meta name="description" content="It's a blob, but it's a good listener.">
+<meta property="og:title" content="A face for an AI">
+<meta property="og:description" content="It's a blob, but it's a good listener.">
+<link rel="icon" href="/one-sentence/dot.svg">
+<link rel="preload" href="/one-sentence/roboto-flex.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/one-sentence/theme.js"></script>
+<link rel="stylesheet" href="/one-sentence/style.css">
+</head>
+<body data-markdown="/one-sentence/projects/face.md" data-title="A face for an AI. Brian Nguyen" data-files="true">
+<div id="page" class="story">
+  <main>
+    <article>
+      <h1>A face for an AI<span class="stop">.</span></h1>
+      <p class="lede">It's a blob, but it's a good listener.</p>
+      <dl class="facts"><dt>Made with</dt><dd>JavaScript, Three.js, GLSL, Raspberry Pi 5</dd><dt>When</dt><dd>December 2026</dd><dt>Status</dt><dd>Draft</dd></dl>
+<p>I have a Hermes agent, which is an AI assistant that runs on a Raspberry Pi. It can hold a conversation and actually do things for me. But there was nothing to look at while it did.</p>
+<p>So I made it one. It's not a human face, it's a blob of liquid metal.</p>
+<figure><img src="/one-sentence/img/face-states.webp" alt="The four states: a calm sphere, a thin ring, a churning blob, and a ring with spikes"><figcaption>Idle, listening, thinking, speaking</figcaption></figure>
+<p>When it has nothing to do, it just floats there. When I talk, it opens up into a ring. When it's thinking, it churns around. When it talks back, the ring grows spikes that move with its voice.</p>
+<h2>The agent doesn't know it's a blob</h2>
+<p>All the agent does is send a tiny message, like <code>{&quot;state&quot;: &quot;thinking&quot;}</code>. The face works out what that should look like.</p>
+<p>I kept them separate so I can change one without breaking the other. The agent could move to a different computer, or I could give it a completely different face, and neither one would notice.</p>
+<p>I did end up giving it a second face. It's two eyes on a grid of big pixels.</p>
+<figure><img src="/one-sentence/img/face-looks.webp" alt="The speaking ring in black and orange lava, and a dark grid of pixels with two white eyes"><figcaption>The blob dressed up as lava, and the pixel face</figcaption></figure>
+<h2>Talking to it</h2>
+<p>I say its name and ask it something. It answers out loud, waits in case I have a follow-up, and stops if I talk over it.</p>
+<p>It can also talk first, for things like reminders. It plays a chime before it does, and it stays quiet at night.</p>
+<h2>It misheard me</h2>
+<p>Speech recognition gets words wrong. Usually that's just annoying, but this agent can run commands on a real computer.</p>
+<p>While I was testing, it misheard me and came up with <code>rm -rf</code>, which is the command for &quot;delete this and don't ask questions&quot;. There's a safety check for exactly this. The safety check is another AI, and it approved it.</p>
+<p>So now, anything it flags as risky gets refused if I ask by voice.</p>
+<h2>The Pi is trying its best</h2>
+<p>It turns out liquid metal is a lot to ask of a computer the size of a deck of cards. When the blob is thinking, it runs at 30 frames per second. When it's talking, the spikes drag it down to 16.</p>
+<p>Turning the detail down gets it to 24. The pixel face runs at 60, because it's only drawing squares.</p>
+<h2>The actual plan</h2>
+<p>The face is part one of a robot.</p>
+<p>Part two is an arm that holds the screen, so it can turn and look at you. Part three is a way to get around, either wheels or legs, I haven't decided.</p>
+<p>So far I have part one. The only motors I own are nowhere near strong enough to lift a screen.</p>
+      <p class="next"><span>Read next</span><a href="/one-sentence/projects/blackjack">A blackjack player</a></p>
+      <nav class="contact" aria-label="Contact"><a href="mailto:nguyen.brian1403@gmail.com">Email</a><a href="/one-sentence/resume.pdf">Résumé</a><a href="https://github.com/briannguyen03">GitHub</a></nav>
+    </article>
+  </main>
+  <footer>
+    <input id="line" type="range" min="0" max="1000" step="1" value="0" aria-label="How far you've read">
+    <div class="row">
+      <div class="who">
+        <a class="name" href="/one-sentence/">Brian Nguyen</a>
+        <nav aria-label="Main"><a href="/one-sentence/face" data-fold="software" aria-current="true">Work</a><a href="/one-sentence/student" data-fold="student">About</a></nav>
+      </div>
+      <nav aria-label="Contact"><a href="mailto:nguyen.brian1403@gmail.com">Email</a><a href="/one-sentence/resume.pdf">Résumé</a><a href="https://github.com/briannguyen03">GitHub</a></nav>
+      <div id="count"></div>
+    </div>
+  </footer>
+  <div id="lens" aria-hidden="true"><pre id="source"></pre></div>
+</div>
+<script type="module" src="/one-sentence/story.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A co-op job scraper. Brian Nguyen</title>
+<meta name="description" content="Turns my university's job portal into files I can search.">
+<meta property="og:title" content="A co-op job scraper">
+<meta property="og:description" content="Turns my university's job portal into files I can search.">
+<link rel="icon" href="/one-sentence/dot.svg">
+<link rel="preload" href="/one-sentence/roboto-flex.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/one-sentence/theme.js"></script>
+<link rel="stylesheet" href="/one-sentence/style.css">
+</head>
+<body data-markdown="/one-sentence/projects/scraper.md" data-title="A co-op job scraper. Brian Nguyen" data-files="true">
+<div id="page" class="story">
+  <main>
+    <article>
+      <h1>A co-op job scraper<span class="stop">.</span></h1>
+      <p class="lede">Turns my university's job portal into files I can search.</p>
+      <dl class="facts"><dt>Made with</dt><dd>Python, Selenium, Bash</dd><dt>When</dt><dd>July 2025</dd><dt>Code</dt><dd><a href="https://github.com/briannguyen03/lim_scraper">lim_scraper</a><span id="touched" data-repo="lim_scraper" data-pushed=""></span></dd><dt>Status</dt><dd>Draft</dd></dl>
+<p>Co-op postings at UVic live in a portal where you open them one at a time. I wanted to search them, sort them by deadline, and compare them with my résumé, so I wrote something to collect them.</p>
+<h2>What you get</h2>
+<p>One table with every job's title, company, location, status and deadline, and a text file for each description. After that it's ordinary files, and any tool works.</p>
+<p>There's an optional second step that sends the descriptions and a résumé to a matching service running on your own computer, and saves how well each one fits.</p>
+<h2>It never touches your password</h2>
+<p>You log in yourself, in a real browser window, and the script waits until you say you're in. It can save the session for next time. Everything it collects stays on your computer, and git ignores all of it.</p>
+<h2>What's fragile</h2>
+<ul><li>It reads the page as it's laid out today. If the portal changes, it breaks.</li><li>Two jobs with the same title overwrite each other's description. Naming files by job number would fix that.</li><li>It pauses every ten jobs to ask whether to go on.</li></ul>
+<p>It's a personal tool and isn't affiliated with the university. Check the portal's terms before running it.</p>
+      <p class="next"><span>Read next</span><a href="/one-sentence/projects/mission-control">Shared notes</a></p>
+      <nav class="contact" aria-label="Contact"><a href="mailto:nguyen.brian1403@gmail.com">Email</a><a href="/one-sentence/resume.pdf">Résumé</a><a href="https://github.com/briannguyen03">GitHub</a></nav>
+    </article>
+  </main>
+  <footer>
+    <input id="line" type="range" min="0" max="1000" step="1" value="0" aria-label="How far you've read">
+    <div class="row">
+      <div class="who">
+        <a class="name" href="/one-sentence/">Brian Nguyen</a>
+        <nav aria-label="Main"><a href="/one-sentence/quiet" data-fold="software" aria-current="true">Work</a><a href="/one-sentence/student" data-fold="student">About</a></nav>
+      </div>
+      <nav aria-label="Contact"><a href="mailto:nguyen.brian1403@gmail.com">Email</a><a href="/one-sentence/resume.pdf">Résumé</a><a href="https://github.com/briannguyen03">GitHub</a></nav>
+      <div id="count"></div>
+    </div>
+  </footer>
+  <div id="lens" aria-hidden="true"><pre id="source"></pre></div>
+</div>
+<script type="module" src="/one-sentence/story.js"></script>
+</body>
+</html>

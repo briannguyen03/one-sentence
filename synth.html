@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brian Nguyen</title>
+<meta name="description" content="I make stuff: a new life for Google Glass, a face for Bishop, a blackjack player, a synth with no keys (it watches your hand), and a few quieter things.">
+<meta property="og:title" content="Brian Nguyen">
+<meta property="og:description" content="I make stuff: a new life for Google Glass, a face for Bishop, a blackjack player, a synth with no keys (it watches your hand), and a few quieter things.">
+<link rel="icon" href="/one-sentence/dot.svg">
+<link rel="preload" href="/one-sentence/roboto-flex.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/one-sentence/theme.js"></script>
+<link rel="stylesheet" href="/one-sentence/style.css">
+<!-- You're reading the source. The full stop would have shown you, too. -->
+</head>
+<body data-files="true">
+<div id="page">
+  <main id="stage">
+    <h1 id="text"></h1>
+    <noscript><p class="quiet">I, Brian Nguyen, a student of software engineering at the University of Victoria, graduating in 2028, with 2 co-ops done, make, break, test and remake stuff: a new life for Google Glass (ask it out loud and it answers), a face for Bishop - My Hermes agent. (a fluid interface that listens and speaks), a blackjack player (it taught itself in plain C), a synth with no keys (it watches your hand), and a few quieter things (a co-op job scraper, and shared notes for me and my AI agents).</p></noscript>
+  </main>
+  <footer>
+    <div class="track">
+      <input id="line" type="range" min="0" step="1" value="0" aria-label="How much to say">
+      <button id="play" type="button" aria-label="Play">
+        <svg viewBox="0 0 10 10" aria-hidden="true"><path class="go-on" d="M2 .8 9 5 2 9.2z"/><path class="hold-on" d="M2 1h2v8H2zM6 1h2v8H6z"/></svg>
+      </button>
+    </div>
+    <div class="row">
+      <div class="who">
+        <a class="name" href="/one-sentence/">Brian Nguyen</a>
+        <nav aria-label="Main"><a href="/one-sentence/software" data-fold="software">Work</a><a href="/one-sentence/student" data-fold="student">About</a></nav>
+      </div>
+      <nav aria-label="Contact"><a href="mailto:nguyen.brian1403@gmail.com">Email</a><a href="/one-sentence/resume.pdf">Résumé</a><a href="https://github.com/briannguyen03">GitHub</a></nav>
+      <div id="count"></div>
+    </div>
+  </footer>
+  <div id="lens" aria-hidden="true"><pre id="source"></pre></div>
+</div>
+<script type="module" src="/one-sentence/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A blackjack player. Brian Nguyen</title>
+<meta name="description" content="It lost half a million hands to get this good.">
+<meta property="og:title" content="A blackjack player">
+<meta property="og:description" content="It lost half a million hands to get this good.">
+<link rel="icon" href="/one-sentence/dot.svg">
+<link rel="preload" href="/one-sentence/roboto-flex.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/one-sentence/theme.js"></script>
+<link rel="stylesheet" href="/one-sentence/style.css">
+</head>
+<body data-markdown="/one-sentence/projects/blackjack.md" data-title="A blackjack player. Brian Nguyen" data-files="true">
+<div id="page" class="story">
+  <main>
+    <article>
+      <h1>A blackjack player<span class="stop">.</span></h1>
+      <p class="lede">It lost half a million hands to get this good.</p>
+      <dl class="facts"><dt>Made with</dt><dd>C, Q-learning, no libraries</dd><dt>When</dt><dd>November 2025</dd><dt>Code</dt><dd><a href="https://github.com/briannguyen03/blackjack-agent">blackjack-agent</a><span id="touched" data-repo="blackjack-agent" data-pushed=""></span></dd><dt>Status</dt><dd>Draft</dd></dl>
+<p>This is a C program that taught itself blackjack. I never told it how to play well. I gave it two moves, hit and stand, and let it guess.</p>
+<p>Then it plays 100,000 hands against a dealer and remembers what worked. I also let it go for a million once. It took two seconds, and it lost 521,831 of them.</p>
+<figure><img src="/one-sentence/img/blackjack.webp" alt="Terminal output from a run of a million hands, ending with a 40.67% win rate and four sample decisions"><figcaption>A million hands. Not a great night.</figcaption></figure>
+<h2>How it learns</h2>
+<p>The method is called Q-learning, but it's really just a big table of notes. For every situation, it writes down how well each move has gone so far. A situation is three things:</p>
+<ul><li>what it's holding</li><li>the card the dealer is showing</li><li>whether it has an ace that can still count as 11</li></ul>
+<p>After every hand, it goes back and adjusts the note for the move it made. Win, and the number goes up. Lose, and it goes down. This is the same thing in math:</p>
+<pre tabindex="0"><code>Q(s, a) ← Q(s, a) + α [ r + γ max Q(s', a') − Q(s, a) ]</code></pre>
+<p>It also has to try things it doesn't think will work, or it would never find out it was wrong. So at the start about a third of its moves are random, and by the end it's under 3%.</p>
+<h2>The settings</h2>
+<p>Every program like this has a few numbers you have to pick yourself. Mine are:</p>
+<ul><li><strong>0.1618</strong> for how fast it learns, which is the golden ratio divided by 10.</li><li><strong>0.314</strong> for how often it guesses at the start, which is pi divided by 10.</li><li><strong>0.02718</strong> for how often it guesses at the end, which is e divided by 100.</li></ul>
+<h2>Is it any good?</h2>
+<p>It wins about 40.6% of the time. That sounds bad, but the house is supposed to win at blackjack, and playing ten times more hands barely moves the number.</p>
+<p>I also didn't give it much to work with. It can't double down or split, because I never added them.</p>
+<p>To be fair, I went a little easy on it too. If it hits and lands on exactly 21, I count that as a win right away, even though the dealer could still tie. So the real number is a bit lower.</p>
+<h2>It still can't decide about 16</h2>
+<p>If you train it a few times, it always agrees with itself on the easy hands. It will stand on 20 every single time.</p>
+<p>But give it a 16 against a dealer's 10, and it depends on the day. Usually it hits. Sometimes it comes out of training convinced it should stand.</p>
+<p>That one is my fault. It learns at the same speed the whole way through, so a bit of bad luck in the last few hands can change its mind. Slowing it down over time is the first thing I'd fix.</p>
+<h2>Try it</h2>
+<p>The cards on my front page are this same program, rewritten to run in your browser. It learns from scratch every time you open them, then plays with what it figured out.</p>
+<p>The C version also lets you play the dealer yourself. You start with $100, and it's fake, which is probably for the best.</p>
+      <p class="next"><span>Read next</span><a href="/one-sentence/projects/synth">A synth with no keys</a></p>
+      <nav class="contact" aria-label="Contact"><a href="mailto:nguyen.brian1403@gmail.com">Email</a><a href="/one-sentence/resume.pdf">Résumé</a><a href="https://github.com/briannguyen03">GitHub</a></nav>
+    </article>
+  </main>
+  <footer>
+    <input id="line" type="range" min="0" max="1000" step="1" value="0" aria-label="How far you've read">
+    <div class="row">
+      <div class="who">
+        <a class="name" href="/one-sentence/">Brian Nguyen</a>
+        <nav aria-label="Main"><a href="/one-sentence/blackjack" data-fold="software" aria-current="true">Work</a><a href="/one-sentence/student" data-fold="student">About</a></nav>
+      </div>
+      <nav aria-label="Contact"><a href="mailto:nguyen.brian1403@gmail.com">Email</a><a href="/one-sentence/resume.pdf">Résumé</a><a href="https://github.com/briannguyen03">GitHub</a></nav>
+      <div id="count"></div>
+    </div>
+  </footer>
+  <div id="lens" aria-hidden="true"><pre id="source"></pre></div>
+</div>
+<script type="module" src="/one-sentence/story.js"></script>
+</body>
+</html>
